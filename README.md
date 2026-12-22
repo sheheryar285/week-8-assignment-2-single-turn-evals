@@ -44,7 +44,7 @@ The scores print in the terminal. To use the [Laminar](https://laminar.sh) dashb
 | `server/agent/prompt.py` | The system prompt. |
 | `server/agent/run.py` | The calls to the model, with one round of tools. |
 | `server/agent/execute_tool.py` | Checks the arguments and runs a tool the model asked for. |
-| `server/agent/tools/` | The tools. For now there is one, `get_date_time`. |
+| `server/agent/tools/` | The tools: `get_date_time`, and `get_weather`, which gets the current weather in a city from [Open-Meteo](https://open-meteo.com) (free, no API key). |
 | `evals/data/` | The test cases, in JSON. |
 | `evals/evaluators.py` | The scorers. |
 | `evals/executors.py` | The mocked tools, and the code that runs one test case. |
@@ -55,5 +55,6 @@ The scores print in the terminal. To use the [Laminar](https://laminar.sh) dashb
 - `.env` is in this folder, not the one above it, so `evals/__init__.py` looks for it here.
 - It uses `gemini-3.5-flash-lite`, because `gemini-4-hydrogen` kept returning "high demand" errors.
 - If the model is overloaded or too slow, the page says so instead of waiting for minutes.
+- It adds a `get_weather` tool, so the agent can answer "What's the weather in Islamabad?" with live data instead of saying it can't.
 
 Based on the starter from [shahhassan24/ai-agent](https://github.com/shahhassan24/ai-agent).
