@@ -1,0 +1,17 @@
+[project]
+name = "week-8-session-3-single-turn-evals"
+version = "1.0.0"
+description = "Week 8, session 3: single-turn evals and tracing"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi[standard]>=0.168.1",
+    "google-genai>=3.9.0",
+    "lmnr>=0.9.6",
+    "python-dotenv>=1.2.4",
+]
+
+# cryptography 49+ has no ready-made build for Intel Macs, so stay below it there.
+[tool.uv]
+constraint-dependencies = [
+    "cryptography<49; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+]
